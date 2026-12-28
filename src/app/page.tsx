@@ -127,32 +127,20 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* 7-category editorial grid (balanced on mobile, tablet, desktop) */}
+        {/* 4-category editorial grid (uniform aspect-[3/4] portrait cards) */}
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {FEATURED_CATEGORIES.map((category, idx) => (
+          {FEATURED_CATEGORIES.map((category) => (
             <Link
               key={category.id}
               href={category.href}
-              className={`group relative overflow-hidden bg-surface border border-border-warm flex flex-col transition-all duration-300 hover:border-taupe-dark ${
-                idx === 2 ? "sm:col-span-2 lg:col-span-2" : ""
-              }`}
+              className="group relative overflow-hidden bg-surface border border-border-warm flex flex-col transition-all duration-300 hover:border-taupe-dark"
             >
-              <div
-                className={`relative w-full overflow-hidden bg-cream ${
-                  idx === 2
-                    ? "aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]"
-                    : "aspect-[3/4]"
-                }`}
-              >
+              <div className="relative w-full overflow-hidden bg-cream aspect-[3/4]">
                 <Image
                   src={category.image}
                   alt={category.title}
                   fill
-                  sizes={
-                    idx === 2
-                      ? "(max-width: 1024px) 100vw, 50vw"
-                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  }
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className={`object-cover ${category.objectPosition ?? "object-center"} transition-transform duration-700 ease-out group-hover:scale-105`}
                 />
                 <div
